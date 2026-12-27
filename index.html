@@ -270,9 +270,10 @@
 
         function renderParentCard(role, name, pMorph, imgUrl) {
           var clean = safeImgUrl(imgUrl);
+          var noPhotoHtml = '<div class="parent-photo-wrap" style="display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.34);"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-label="사진 없음"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg></div>';
           var photoHtml = clean
-            ? '<div class="parent-photo-wrap"><img src="' + esc(clean) + '" alt="' + esc(name || role) + '" onerror="this.parentNode.style.display=\'none\'"></div>'
-            : '';
+            ? '<div class="parent-photo-wrap"><img src="' + esc(clean) + '" alt="' + esc(name || role) + '" onerror="this.parentNode.innerHTML=\'<svg width=48 height=48 viewBox=0\\x200\\x2024\\x2024 fill=none stroke=currentColor stroke-width=1.6 stroke-linecap=round style=color:rgba(255,255,255,0.34)><line x1=5 y1=5 x2=19 y2=19/><line x1=19 y1=5 x2=5 y2=19/></svg>\';this.parentNode.style.display=\'flex\';this.parentNode.style.alignItems=\'center\';this.parentNode.style.justifyContent=\'center\';"></div>'
+            : noPhotoHtml;
           return '<div class="parent-card">'
             + photoHtml
             + '<div class="parent-meta">'
