@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TEAM UNDERGROUND</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #070708;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+    .card {
+      background: #0e0e10;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 22px;
+      padding: 26px 20px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+    .logo {
+      max-height: 88px;
+      max-width: 200px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .org {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: rgba(255,255,255,0.58);
+      text-transform: uppercase;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 5px 0 12px;
+      color: #ffffff;
+    }
+    .pairing-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 4px 0 16px;
+      color: #ffffff;
+    }
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .id-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+    }
+    .verify-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(94,214,148,0.14);
+      border: 1px solid rgba(94,214,148,0.34);
+      color: #5ed694;
+    }
+    .display-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.20);
+      color: rgba(255,255,255,0.88);
+    }
+    .parent-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .parent-x {
+      font-size: 20px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.68);
+      line-height: 1;
+      padding: 0 1px;
+      user-select: none;
+    }
+    .parent-card {
+      background: #141417;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .parent-photo-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1b1b1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.38);
+      font-size: 13px;
+      font-weight: 700;
+      overflow: hidden;
+    }
+    .parent-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .parent-meta {
+      padding: 10px 11px 11px;
+    }
+    .parent-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.48);
+      margin-bottom: 3px;
+    }
+    .parent-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .parent-morph {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .kv {
+      text-align: left;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 14px 2px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .k {
+      color: rgba(255,255,255,0.54);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .v {
+      color: #ffffff;
+      font-weight: 700;
+      text-align: right;
+      word-break: keep-all;
+    }
+    .guarantee {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.92);
+      font-weight: 600;
+      margin: 0 0 18px;
+      word-break: keep-all;
+    }
+    .foot {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.42);
+      line-height: 1.5;
+    }
+    .empty {
+      padding: 20px 6px;
+      color: rgba(255,255,255,0.68);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <img class="logo" src="logo-dark.png" alt="TEAM UNDERGROUND 로고">
+      <div id="headerLabel"></div>
+      <div id="content"></div>
+      <div class="foot">TEAM UNDERGROUND</div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      var idParam = (q.get('id') || '').trim();
+
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+        });
+      }
+
+      var PARENT_PHOTOS = {
+        '유일': './yuil.jpg',
+        '엘로': './elo.jpg'
+      };
+
+      function safeImgUrl(u) {
+        if (!u) return '';
+        if (/^https?:\/\//i.test(u) || /^\.\//.test(u)) return u;
+        return '';
+      }
+
+      function renderWithData(d) {
+        var mode = d.mode || 'cert';
+        var code = d.code || '';
+        var tempId = d.tempId || '';
+        var morph = d.morph || '';
+        var sex = d.sex || '';
+        var hatch = d.hatch || '';
+        var sire = d.sire || '';
+        var sm = d.sm || '';
+        var simg = d.simg || '';
+        var dam = d.dam || '';
+        var dm = d.dm || '';
+        var dimg = d.dimg || '';
+        var sale = d.sale || '';
+        var breeder = d.breeder || '';
+        var buyer = d.buyer || '';
+
+        if (!simg && sire && PARENT_PHOTOS[sire.trim()]) simg = PARENT_PHOTOS[sire.trim()];
+        if (!dimg && dam && PARENT_PHOTOS[dam.trim()]) dimg = PARENT_PHOTOS[dam.trim()];
+
+        function renderParentCard(role, name, pMorph, imgUrl) {
+          var clean = safeImgUrl(imgUrl);
+          var photoHtml = clean
+            ? '<div class="parent-photo-wrap"><img src="' + esc(clean) + '" alt="' + esc(name || role) + '" onerror="this.parentNode.style.display=\'none\'"></div>'
+            : '';
+          return '<div class="parent-card">'
+            + photoHtml
+            + '<div class="parent-meta">'
+            + '<div class="parent-role">' + esc(role) + '</div>'
+            + '<div class="parent-name">' + esc(name || '-') + '</div>'
+            + (pMorph ? '<div class="parent-morph">' + esc(pMorph) + '</div>' : '')
+            + '</div></div>';
+        }
+
+        var headerEl = document.getElementById('headerLabel');
+        var el = document.getElementById('content');
+
+        if (mode === 'display') {
+          document.title = (sire || '-') + ' × ' + (dam || '-') + ' · 부모 정보';
+          headerEl.innerHTML = '<div class="badge-row" style="margin-bottom:8px;"><span class="display-badge">부모 정보</span></div>';
+          var pairing = (sire || '-') + ' × ' + (dam || '-');
+          var dRows = [
+            ['모프', morph || '-'],
+            ['성별', sex || '미구분'],
+            ['해칭일', hatch || '-']
+          ];
+          if (tempId) dRows.push(['관리 번호', tempId]);
+
+          var dKv = dRows.map(function (r) {
+            return '<div class="row"><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + '</span></div>';
+          }).join('');
+
+          var gridHtml = '<div class="parent-grid">'
+            + renderParentCard('부', sire, sm, simg)
+            + '<div class="parent-x" aria-hidden="true">×</div>'
+            + renderParentCard('모', dam, dm, dimg)
+            + '</div>';
+
+          el.innerHTML = ''
+            + '<div class="pairing-title">' + esc(pairing) + '</div>'
+            + gridHtml
+            + '<div class="kv">' + dKv + '</div>';
+          return;
+        }
+
+        document.title = 'TEAM UNDERGROUND 분양 보증서';
+        headerEl.innerHTML = '<div class="org">분양 보증서</div><div class="title">TEAM UNDERGROUND</div>';
+
+        if (!code && !morph && !hatch) {
+          el.innerHTML = '<div class="empty">유효한 개체 QR을 스캔하면<br>여기에 정보가 표시됩니다.</div>';
+          return;
+        }
+
+        var rows = [
+          ['모프', morph || '-'],
+          ['해칭일', hatch || '-'],
+          ['부', (sire || '-') + (sm ? ' · ' + sm : '')],
+          ['모', (dam || '-') + (dm ? ' · ' + dm : '')]
+        ];
+        if (breeder) rows.push(['분양자', breeder]);
+        if (sale) rows.push(['분양일', sale]);
+        if (buyer) rows.push(['입양자', buyer]);
+
+        var kvHtml = rows.map(function (r) {
+          return '<div class="row"><span class="k">' + esc(r[0]) + '</span><span class="v">' + esc(r[1]) + '</span></div>';
+        }).join('');
+
+        el.innerHTML = ''
+          + '<div class="badge-row">'
+          + '<span class="id-badge">' + esc(code || '-') + '</span>'
+          + '<span class="verify-badge">정식 보증서</span>'
+          + '</div>'
+          + '<div class="kv">' + kvHtml + '</div>'
+          + '<p class="guarantee">이 개체는 팀 언더그라운드에서 보증합니다.</p>';
+      }
+
+      if (idParam) {
+        fetch('./data.json?t=' + Math.floor(Date.now() / 60000))
+          .then(function (r) { return r.json(); })
+          .then(function (db) {
+            var found = db && db[idParam];
+            if (found) {
+              renderWithData(found);
+            } else {
+              document.getElementById('content').innerHTML = '<div class="empty">등록된 개체 정보를 찾지 못했습니다.<br>(' + esc(idParam) + ')</div>';
+            }
+          })
+          .catch(function () {
+            document.getElementById('content').innerHTML = '<div class="empty">정보를 불러오지 못했습니다.<br>잠시 후 다시 시도해 주세요.</div>';
+          });
+      } else {
+        renderWithData({
+          mode: q.get('mode') || 'cert',
+          code: q.get('code') || '',
+          tempId: q.get('tempId') || '',
+          morph: q.get('morph') || '',
+          sex: q.get('sex') || '',
+          hatch: q.get('hatch') || '',
+          sire: q.get('sire') || '',
+          sm: q.get('sm') || '',
+          simg: q.get('simg') || '',
+          dam: q.get('dam') || '',
+          dm: q.get('dm') || '',
+          dimg: q.get('dimg') || '',
+          sale: q.get('sale') || '',
+          breeder: q.get('breeder') || '',
+          buyer: q.get('buyer') || ''
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
